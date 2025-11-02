@@ -1,0 +1,324 @@
+@import './base.css';
+
+/* 全局CSS变量 */
+:root {
+  --primary: #ff9800;
+  --primary-light: #ffb74d;
+  --card-bg: #ffffff;
+  /* 文本颜色变量（主题联动） */
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  /* 兼容旧代码 */
+  --text-color: var(--text-primary);
+  --btn-green: #43cea2;
+  --btn-blue: #1976d2;
+  --btn-yellow: #FFD600;
+  --btn-orange: #ff9800;
+  /* 强调背景，如气泡/卡片高亮 */
+  --accent-bg: #FFE082;
+  --border-color: #e5e6eb;
+  --bg-main: #f5f5f5;
+  --bg-light: var(--bg-main);
+}
+
+/* 暗黑主题 */
+[data-theme="dark"] {
+  --primary: #ff9800;
+  --primary-light: #ffb74d;
+  --card-bg: #121212;
+  --text-primary: #f5f5f5;
+  --text-secondary: #cccccc;
+  --text-light: #999999;
+  --text-color: var(--text-primary);
+  --btn-green: #388e3c;
+  --btn-blue: #0d47a1;
+  --btn-yellow: #ffc107;
+  --btn-orange: #e65100;
+  --accent-bg: #424242;
+  --border-color: #333333;
+  --bg-main: #222222;
+  --bg-light: var(--bg-main);
+}
+
+/* 粉色主题 */
+[data-theme="pink"] {
+  --primary: #ff4081;
+  --primary-light: #ff80ab;
+  --card-bg: #fff8f8;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --text-color: var(--text-primary);
+  --btn-green: #66bb6a;
+  --btn-blue: #29b6f6;
+  --btn-yellow: #ffca28;
+  --btn-orange: #ff7043;
+  --accent-bg: #FFD3E0;
+  --border-color: #ffcdd2;
+  --bg-main: #fce4ec;
+  --bg-light: var(--bg-main);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-main);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 通用按钮样式 */
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* 通用链接样式 */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-light);
+}
+
+/* 通用输入框样式 */
+input, textarea, select {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 16px;
+  color: var(--text-primary);
+  background-color: var(--card-bg);
+  transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-weight: normal;
+}
+
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+    place-items: center;
+  }
+
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 2rem;
+  }
+}
+
+/* =============================== */
+/* 新增: 通用主题覆盖，确保所有元素颜色随主题变化 */
+/* =============================== */
+
+html.theme-dark, html.theme-dark body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-primary) !important;
+}
+html.theme-dark * {
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+html.theme-pink, html.theme-pink body {
+  background-color: var(--bg-main) !important;
+  color: var(--text-primary) !important;
+}
+html.theme-pink * {
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* 可选: 针对背景为纯白或浅色的元素在暗黑主题下自动调整 */
+html.theme-dark .card,
+html.theme-dark [class*='card'],
+html.theme-dark [class*='container'],
+html.theme-dark [class*='section'] {
+  background: var(--card-bg) !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+
+html.theme-pink .card,
+html.theme-pink [class*='card'],
+html.theme-pink [class*='container'],
+html.theme-pink [class*='section'] {
+  background: var(--card-bg) !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+
+html.theme-dark [class*='item'],
+html.theme-dark [class*='box'] {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+html.theme-pink [class*='item'],
+html.theme-pink [class*='box'] {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* =========== 文本颜色工具类 =========== */
+.text-primary { color: var(--text-primary) !important; }
+.text-secondary { color: var(--text-secondary) !important; }
+.text-light { color: var(--text-light) !important; }
+.text-link { color: var(--primary) !important; }
+
+/* =========== Accent 元素覆盖 =========== */
+.assistant-card,
+.chat-bubble.assistant,
+.chat-bubble.voice,
+.function-item-mini,
+.yellow-card,
+.bg-accent {
+  background: var(--accent-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 暗黑主题按钮可读性 */
+html.theme-dark .effect-btn:not(.active),
+html.theme-dark .theme-btn:not(.active),
+html.theme-dark .reset-btn {
+  background: #555 !important;
+  color: var(--text-primary) !important;
+}
+
+html.theme-dark .effect-btn:hover:not(.active),
+html.theme-dark .theme-btn:hover:not(.active),
+html.theme-dark .reset-btn:hover {
+  background: #666 !important;
+}
+
+/* =========== 社区活动页面暗黑主题适配 =========== */
+html.theme-dark .activity-page,
+html.theme-dark .activity-top-bg,
+html.theme-dark .activity-header {
+  background: var(--card-bg) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+}
+
+html.theme-dark .activity-art-title {
+  color: var(--primary) !important;
+  text-shadow: none !important;
+}
+
+/* =========== 通用手机容器样式 =========== */
+.mobile-container {
+  width: 393px;
+  height: 852px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  border: 1.5px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px var(--shadow-color);
+}
+
+/* 滚动版容器，可垂直滚动内容 */
+.mobile-container.scrollable {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* =============================== */
+/* 透明模式：最大化展示背景动画            */
+/* =============================== */
+html.transparent-mode .mobile-container,
+html.transparent-mode .utils-bg,
+html.transparent-mode .edit-bg,
+html.transparent-mode .activity-top-bg,
+html.transparent-mode .activity-detail-top-bg,
+html.transparent-mode .success-top-bg,
+html.transparent-mode .change-bg,
+html.transparent-mode .about-bg,
+html.transparent-mode .global-bg,
+html.transparent-mode .activity-mobile-container,
+html.transparent-mode .profile-section,
+html.transparent-mode .settings-container,
+html.transparent-mode .profile-actions,
+html.transparent-mode .card,
+html.transparent-mode .chat-history-container {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+}
+
+/* =============================== */
+/* 全局隐藏滚动条样式             */
+/* =============================== */
+
+/* Chrome, Safari, Edge */
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+/* IE 10+ */
+html {
+  -ms-overflow-style: none !important;
+}
+
+/* 确保基础滚动功能 */
+body {
+  -webkit-overflow-scrolling: touch;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* 针对移动端的特殊处理 */
+@media (max-width: 768px) {
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 确保在移动端也隐藏滚动条但保持滚动功能 */
+  ::-webkit-scrollbar {
+    display: none !important;
+  }
+}

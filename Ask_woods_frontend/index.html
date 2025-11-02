@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff9800">
+    <title>社区环境平台</title>
+    
+    <!-- 预加载关键资源 -->
+    <!-- 移除favicon预加载以避免警告 -->
+    
+    <!-- 异步加载Material Design Icons -->
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css"></noscript>
+    
+    <!-- 异步加载Three.js和Vanta.js -->
+    <script>
+      // 异步加载Vanta.js相关脚本
+      function loadVantaScripts() {
+        // 首先加载Three.js
+        const threeScript = document.createElement('script');
+        threeScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js';
+        threeScript.onload = () => {
+          console.log('Three.js loaded successfully');
+          // Three.js加载完成后，再加载VANTA.js效果
+          loadVantaEffects();
+        };
+        threeScript.onerror = () => {
+          console.error('Failed to load Three.js');
+          window.dispatchEvent(new CustomEvent('vantaLoaded'));
+        };
+        document.head.appendChild(threeScript);
+      }
+      
+      function loadVantaEffects() {
+        const vantaScripts = [
+          'https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.globe.min.js',
+          'https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js',
+          'https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js',
+          'https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.cells.min.js',
+          'https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.halo.min.js',
+          'https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.dots.min.js'
+        ];
+        
+        let loadedCount = 0;
+        const totalScripts = vantaScripts.length;
+        
+        vantaScripts.forEach((src) => {
+          const script = document.createElement('script');
+          script.src = src;
+          script.onload = () => {
+            loadedCount++;
+            console.log(`Loaded: ${src.split('/').pop()}`);
+            if (loadedCount === totalScripts) {
+              console.log('All VANTA effects loaded successfully');
+              // 验证VANTA对象是否正确加载
+              if (typeof window.VANTA !== 'undefined' && typeof window.THREE !== 'undefined') {
+                console.log('VANTA and THREE are ready');
+                window.dispatchEvent(new CustomEvent('vantaLoaded'));
+              } else {
+                console.error('VANTA or THREE not properly loaded');
+                window.dispatchEvent(new CustomEvent('vantaLoaded'));
+              }
+            }
+          };
+          script.onerror = () => {
+            console.warn(`Failed to load: ${src}`);
+            loadedCount++;
+            if (loadedCount === totalScripts) {
+              window.dispatchEvent(new CustomEvent('vantaLoaded'));
+            }
+          };
+          document.head.appendChild(script);
+        });
+      }
+      
+      // 延迟加载Vanta脚本，优先加载应用
+      setTimeout(loadVantaScripts, 1000);
+    </script>
+  </head>
+  <body>
+    <div id="vanta-bg"></div>
+    <div id="app"></div>
+    
+    <style>
+      #vanta-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+      }
+      
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+        background: #FFFDE7;
+      }
+      
+      .app-loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #FFFDE7;
+        z-index: 9999;
+        transition: opacity 0.3s;
+      }
+      
+      .app-loading.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+      
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #ff9800;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+    
+    <!-- 简化的加载指示器：只等待 appLoaded -->
+    <div id="loading" class="app-loading">
+      <div style="text-align: center;">
+        <div class="loading-spinner"></div>
+        <p style="color: #666; margin: 0;">加载中...</p>
+      </div>
+    </div>
+    
+    <script>
+      // 只等待应用加载完成
+      window.addEventListener('appLoaded', function() {
+        setTimeout(function() {
+          var loading = document.getElementById('loading');
+          if (loading) {
+            loading.classList.add('hidden');
+            setTimeout(function() {
+              loading.style.display = 'none';
+            }, 300);
+          }
+        }, 100);
+      });
+      
+      // 3秒超时保护
+      setTimeout(function() {
+        var loading = document.getElementById('loading');
+        if (loading) {
+          loading.classList.add('hidden');
+          setTimeout(function() {
+            loading.style.display = 'none';
+          }, 300);
+        }
+      }, 3000);
+    </script>
+    
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
