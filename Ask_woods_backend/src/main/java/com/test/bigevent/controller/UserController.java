@@ -68,33 +68,6 @@ public class UserController {
         }
     }
 
-    /**
-     * 获取当前登录用户信息
-     */
-    @GetMapping("/user/info")
-    public Result<User> getUserInfo() {
-        try {
-            Map<String, Object> claims = ThreadLocalUtil.get();
-            String username = (String) claims.get("username");
-
-            if (username == null) {
-                return Result.error("用户未登录");
-            }
-
-            User user = userService.findByUserName(username);
-            if (user == null) {
-                return Result.error("用户不存在");
-            }
-
-            // 清空敏感信息
-            user.setPassword(null);
-
-            return Result.success(user);
-        } catch (Exception e) {
-            return Result.error("获取用户信息失败");
-        }
-    }
-
     @PostMapping("/login")
     public Result<String> login(@RequestParam(value = "username", required = false) String formUsername,
                                @RequestParam(value = "password", required = false) String formPassword,
